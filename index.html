@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chào mừng em về nhà</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Nút Bật/Tắt nhạc cố định góc trên bên phải -->
+    <button id="music-btn" class="music-toggle-btn" onclick="toggleMusic()">🎵</button>
+
+    <!-- Thẻ phát nhạc (lặp lại liên tục) -->
+    <audio id="bg-music" src="music.mp3" loop></audio>
+
+    <!-- Màn hình 1: Mở đầu -->
+    <div id="screen-start" class="screen active">
+        <div class="container">
+            <div class="heart-icon">✈️</div>
+            <h1>Nếu kỳ nghỉ này<br>em bay về Việt Nam...</h1>
+            <p>Khoảng cách hơn 800km từ Hong Kong sẽ tan biến.</p>
+            <!-- Khi bấm nút này sẽ phát nhạc và chuyển màn hình -->
+            <button onclick="startApp()">Chuẩn bị ra sân bay đón em</button>
+        </div>
+    </div>
+
+    <!-- Màn hình 2: Lên lịch hẹn -->
+    <div id="screen-date" class="screen">
+        <div class="container">
+            <h2>Chuyến bay của em hạ cánh lúc mấy giờ?</h2>
+            <div class="time-choices">
+                <button class="outline-btn" onclick="goToMap('Sáng trong veo')">🌤 08:00 Sáng</button>
+                <button class="outline-btn" onclick="goToMap('Chiều hoàng hôn')">🌅 15:30 Chiều</button>
+                <button class="outline-btn" onclick="goToMap('Tối muộn')">🌙 21:00 Tối</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Màn hình 3: Bản đồ máy bay bay về -->
+    <div id="screen-map" class="screen">
+        <div class="container">
+            <h2>Đang đợi em ở ga đến Nội Bài...</h2>
+            <div class="map-animation">
+                <div class="plane">🇭🇰 ✈️</div>
+                <div class="distance-line"></div>
+                <div class="waiting">🧍‍♂️ 🇻🇳</div>
+            </div>
+            <p class="map-text">Sắp được ôm em vào lòng rồi!</p>
+        </div>
+    </div>
+
+    <!-- Màn hình 4: Các chặng hẹn hò -->
+    <div id="screen-stages" class="screen">
+        <div class="container">
+            <div id="stage-emoji" class="stage-icon">🛬</div>
+            <h2 id="stage-title">Sân bay Nội Bài</h2>
+            <p id="stage-desc">Thấy em kéo vali ra, anh chỉ muốn chạy lại ôm em thật chặt.</p>
+            
+            <div id="stage-choices" class="choices">
+                <!-- Nút lựa chọn xuất hiện tự động -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Màn hình 5: Kết thúc -->
+    <div id="screen-end" class="screen">
+        <div class="container">
+            <div class="heart-pulse">💌</div>
+            <h1>Gửi em,</h1>
+            <p class="message">
+                Kỳ nghỉ dưỡng như một giấc mơ, được ở bên em trọn vẹn mấy ngày qua khiến anh nhận ra mình yêu em nhiều đến nhường nào. Trở lại Hong Kong hãy chăm sóc bản thân thật tốt nhé.
+            </p>
+            <h2 class="promise">"Sớm thôi, vé máy bay của em sẽ là vé một chiều về với anh."</h2>
+            <p class="signature">- Người luôn đợi em -</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
